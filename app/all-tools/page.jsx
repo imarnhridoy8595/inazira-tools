@@ -1,3 +1,4 @@
+export const metadata = { title: 'All Tools' };
 import Link from 'next/link';import {Search,ArrowRight} from 'lucide-react';import {tools} from '../../lib/data';
 const hrefFor = t => `/${t.hub}/${t.slug}`;
 export default async function AllTools({searchParams}){const p=await searchParams;const q=(p?.q||'').toLowerCase();const list=q?tools.filter(t=>`${t.name} ${t.desc} ${t.tag}`.toLowerCase().includes(q)):tools;return <div className="directory"><div className="dir-head"><span className="eyebrow">INAZIRA</span><h1>All Tools</h1><p>Browse the complete collection.</p><form className="search"><Search size={17}/><input name="q" defaultValue={q} placeholder="Search all tools..."/><button>Search</button></form></div><div className="count">{list.length} TOOLS</div><div className="dark-grid">{list.map(t=><Card t={t} key={hrefFor(t)}/>)}</div></div>}

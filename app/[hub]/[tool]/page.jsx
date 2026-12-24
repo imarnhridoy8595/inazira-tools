@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Lightbulb, ShieldCheck, Compass, Sparkles } from 'lucide-react';
 import { getHub, hubs, tools } from '../../../lib/data';
 import ToolClient from '../../../components/ToolClient';
@@ -44,7 +45,7 @@ export default async function ToolPage({ params }) {
   const { hub, tool } = await params;
   const h = getHub(hub);
   const t = tools.find(x => x.hub === hub && x.slug === tool);
-  if (!h || !t) return <div className="notfound">Tool not found</div>;
+  if (!h || !t) notFound();
   const sameHub = tools.filter(x => x.hub === hub && x.slug !== tool).slice(0, 5);
   const otherHubs = hubs.filter(x => x.slug !== hub).slice(0, 5).map(x => ({ ...x, slug: x.slug, hub: x.slug }));
   return <>
@@ -58,4 +59,16 @@ export default async function ToolPage({ params }) {
       <ToolSidebar title="Explore hubs" items={otherHubs} side="right" />
     </div>
   </>;
+}
+
+export async function generateMetadata({ params }) {
+  const { hub, tool } = await params;
+  const t = tools.find(x => x.hub === hub && x.slug === tool);
+  if (!t) return { title: 'Tool not found' };
+  return {
+    title: `${t.name} — Free Online Tool`,
+    description: t.desc,
+    alternates: { canonical: `/${hub}/${tool}` },
+    openGraph: { title: `${t.name} — Free Online Tool`, description: t.desc, url: `/${hub}/${tool}`, type: 'website' }
+  };
 }

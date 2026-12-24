@@ -1,1 +1,2 @@
+export const metadata = { title: 'About' };
 export default function About(){return <main className="simple-page"><div className="simple-card"><span className="eyebrow">ABOUT INAZIRA TOOLS</span><h1>Simple tools for everyday work.</h1><p>INAZIRA Tools brings useful browser-based tools together in one place — organized into focused hubs for images, audio, video, PDFs, documents, calculators, AI and SEO.</p></div></main>}
